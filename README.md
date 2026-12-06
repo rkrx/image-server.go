@@ -1,11 +1,18 @@
-# An opinionated image server written in Go
+# Turn product photos into uniform thumbnails and bundle images
 
-A reverse proxy that resizes images to a specific size, can automatically crop
-away excess whitespace, and has a few other features. This project follows the
-[RESTful Image API Specification](https://github.com/riapi/riapi) with some
-additions and was primarily written for content management systems where
-images uploaded by less technical users should be easily corrected and output
-in different sizes as needed.
+![Before and after: the coffee dripper appears small beside the kettle and cup in the original photos. Autocrop trims the white margins so each product fills its thumbnail. The bundle pairs the kettle with both accessories.](doc/examples/coffee-bundle.webp)
+
+The three catalog photos above have different amounts of white space. With
+`autocrop=12,3&width=360&height=360&mode=contain`, each product fits a square
+thumbnail with its proportions intact. The [bundle layout](composition.js)
+uses the same originals to show the kettle alongside the dripper and cup in
+a single image.
+
+`image-server.go` is a self-hosted image proxy written in Go. It fetches
+originals from your CMS or image store and serves the sizes requested by URL.
+It follows the [RESTful Image API Specification](https://github.com/riapi/riapi)
+with extensions for [autocrop](doc/url-parameters.md) and
+[image composition](doc/compositions.md).
 
 ## How image delivery works
 
